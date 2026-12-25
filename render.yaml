@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: team-call-token-server
+    runtime: node
+    plan: free
+    rootDir: backend/livekit-token-server
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FIREBASE_PROJECT_ID
+        value: gen-lang-client-0825408807
+      - key: FIRESTORE_DATABASE_ID
+        value: ai-studio-android-teamcall-3ed9400b-8de6-4865-8d58-a99336783fc5
+      - key: ALLOWED_ORIGIN
+        value: https://team-call.ai.studio
+      - key: LIVEKIT_TOKEN_TTL
+        value: 1h
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false

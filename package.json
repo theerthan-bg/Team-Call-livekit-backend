@@ -1,0 +1,19 @@
+{
+  "name": "team-call-livekit-token-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure server-side LiveKit token generator for TEAM CALL (verifies Firebase ID tokens and Firestore team membership).",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^13.2.0",
+    "livekit-server-sdk": "^2.13.0"
+  }
+}
